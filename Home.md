@@ -80,7 +80,8 @@ comment out email validation and demo
 > Documents are the core objects in Mongoid and any object that is to be persisted to the database must include Mongoid::Document. The representation of a Document in MongoDB is a BSON object that is very similar to a Ruby hash or JSON object. Documents can be stored in their own collections in the database, or can be embedded in other Documents n levels deep.
 
 ### Exercise:
-Add a profile to Student, but without creating a new record. Add a couple fields to the profile, and the ability to edit it in the student form.
+1. Add a profile to Student, using `embeds_one` and `embedded_in` [(Docs)](https://docs.mongodb.com/ecosystem/tutorial/mongoid-relations/#embeds-one). Add a couple fields to the profile, and the ability to edit it in the student form.
+2. Add Friendships to Student, using `embeds_many`. A Friendship should refer to a student using `has_one`
 
 ---
 
