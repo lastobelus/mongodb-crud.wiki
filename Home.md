@@ -32,6 +32,8 @@ gem 'bootstrap-generators', '~> 3.3.4'
 ```
 In app/assets/stylesheets/application.scss:
 ```
+@import "bootstrap-variables";
+@import "bootstrap-generators";
 @import "bootstrap-sprockets";
 @import "bootstrap";
 ```
@@ -40,9 +42,6 @@ In app/assets/javascripts/application.js: `//= require bootstrap-sprockets`
 bundle
 rails generate bootstrap:install --stylesheet-engine=scss
 ```
-In app/views/layouts/application.html.erb: 
-  remove `navbar-fixed-top` class from `<nav>`
-  change `<title>` and "Project Name" to "MongoDB Demo"
 
 ## CRUD
 ```
