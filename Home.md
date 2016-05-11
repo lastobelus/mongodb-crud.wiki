@@ -1,19 +1,21 @@
-# Installing MongoDB
+# Rails + MongoDB Simple Demo
+
+## Installing MongoDB
 ```
 brew install mongodb
 ```
 
-# Start MongoDB
+## Start MongoDB
 ```
 mongod --config /usr/local/etc/mongod.conf &
 ```
 
-# Create a new Rails app
+## Create a new Rails app
 ```
 rails new mongodb-crud --skip-active-record
 ```
 
-# Using the `mongoid` gem
+## Using the `mongoid` gem
 
 In Gemfile: `gem 'mongoid', '~> 5.1.0'`
 
@@ -22,7 +24,7 @@ bundle install
 rails g mongoid:config
 ```
 
-# Use bootstrap
+## Use bootstrap
 In Gemfile: 
 ```
 gem 'bootstrap-sass', '~> 3.3.6'
@@ -42,7 +44,7 @@ In app/views/layouts/application.html.erb:
   remove `navbar-fixed-top` class from `<nav>`
   change `<title>` and "Project Name" to "MongoDB Demo"
 
-# CRUD
+## CRUD
 ```
 rails g scaffold student first_name last_name email
 ```
@@ -72,18 +74,36 @@ comment out email validation and demo
 
 
 
-# Documents
+# More Info
+
+## Documents
 > Documents are the core objects in Mongoid and any object that is to be persisted to the database must include Mongoid::Document. The representation of a Document in MongoDB is a BSON object that is very similar to a Ruby hash or JSON object. Documents can be stored in their own collections in the database, or can be embedded in other Documents n levels deep.
 
-# Fields
+### Exercise:
+Add a profile to Student, but without creating a new record. Add a couple fields to the profile, and the ability to edit it in the student form.
+
+---
+
+## Fields
 > Even though MongoDB is a schemaless database, most uses will be with web applications where form parameters always come to the server as strings. Mongoid provides an easy mechanism for transforming these strings into their appropriate types through the definition of fields in a Mongoid::Document
 
 If you don't define a field, the following types are not supported: BigDecimal, Date, DateTime, Range
 
-# Dynamic Fields
+### Exercise
+Add a phone number type to your student profile.
+
+---
+
+## Dynamic Fields
 include Mongoid::Attributes::Dynamic
 * mongoid provides dot methods, but only if attribute is set, otherwise will get a NoMethodError
 * safe way to access dynamic attr is with [], []=, read_attribute, write_attribute
+
+### Exercise
+1. Add fields to your profile without defining them in the model
+2. Add the ability for a user to add one custom field (name & value) to their profile
+
+---
 
 # Dirty Tracking
 * similar to Active Record
@@ -99,4 +119,7 @@ field persistence methods: inc, pop, push, unset
 
 
 # Resources
+
 [Mongoid Documentation](https://docs.mongodb.com/ecosystem/tutorial/ruby-mongoid-tutorial/) Mongoid is the Ruby/Rails ODM for Mongo (replaces ActiveRecord)
+
+[Large Demo maintained by Mongoid](https://github.com/mongoid/echo)
