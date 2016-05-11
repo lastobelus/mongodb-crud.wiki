@@ -123,4 +123,6 @@ field persistence methods: inc, pop, push, unset
 
 [Mongoid Documentation](https://docs.mongodb.com/ecosystem/tutorial/ruby-mongoid-tutorial/) Mongoid is the Ruby/Rails ODM for Mongo (replaces ActiveRecord)
 
+[More in Depth Blog Demo](https://samurails.com/jutsu/jutsu-15-building-blogging-web-api-grape-mongodb-json-api-specification/)
+
 [Large Demo maintained by Mongoid](https://github.com/mongoid/echo)
