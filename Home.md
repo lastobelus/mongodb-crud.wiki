@@ -61,7 +61,7 @@ in app/models/student.rb
 ## Indexes
 in app/models/student.rb
 ```
-index({ email: 1 }, { unique: true}
+index({ email: 1 }, { unique: true})
 ```
 
 ```
